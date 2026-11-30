@@ -1,7 +1,7 @@
 // Topics, goals, levels, badges and avatars.
 window.TT = window.TT || {};
 
-TT.TOPICS = [{"id": "fav", "label": "★ Favorites"}, {"id": "dribbling", "label": "Dribbling"}, {"id": "passing", "label": "Passing"}, {"id": "wall", "label": "Wall work"}, {"id": "juggling", "label": "Juggling"}, {"id": "shooting", "label": "Shooting"}, {"id": "indoor", "label": "Indoor"}];
+TT.TOPICS = [{"id": "fav", "label": "★ Favorites"}, {"id": "dribbling", "label": "Dribbling"}, {"id": "passing", "label": "Passing"}, {"id": "wall", "label": "Wall work"}, {"id": "juggling", "label": "Juggling"}, {"id": "shooting", "label": "Shooting"}, {"id": "indoor", "label": "Indoor"}, {"id": "goalkeeper", "label": "Goalkeeper"}];
 
 TT.TEST_TOPICS = [{"id": "dribbling", "label": "Dribbling"}, {"id": "juggling", "label": "Juggling"}, {"id": "wall", "label": "Wall work"}, {"id": "goalkeeper", "label": "Goalkeeper"}];
 

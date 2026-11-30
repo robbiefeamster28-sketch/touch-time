@@ -1,6 +1,6 @@
 # Touch Time – Soccer Drills
 
-A soccer training app: 133 drills, 61 timed skill tests rated 1 to 5 stars, 14 practices plus a practice builder, and rewards (daily goals, streaks, weekly challenges, topic mastery, levels, badges and avatars).
+A soccer training app: 196 drills, 61 timed skill tests rated 1 to 5 stars, 22 practices plus a practice builder, and rewards (daily goals, streaks, weekly challenges, topic mastery, levels, badges and avatars).
 
 No build step, no server code, no dependencies. It's plain HTML, CSS and JavaScript.
 

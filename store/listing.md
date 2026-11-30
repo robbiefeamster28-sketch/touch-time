@@ -27,12 +27,12 @@ Soccer drills, timed skill tests and daily streaks. Train anywhere with a ball.
 Touch Time helps soccer players get more touches on the ball, every day, with nothing but a ball and a bit of space.
 
 DRILLS FOR EVERY PART OF YOUR GAME
-• 133 drills across dribbling, passing, wall work, juggling, shooting and indoor training
+• 196 drills across dribbling, passing, wall work, juggling, shooting, indoor training and goalkeeping
 • Each drill shows an animated demo, what you need, and step-by-step instructions
 • Filter by topic and level (Beginner, Intermediate, Advanced), search, and star your favorites
 
 PRACTICES THAT RUN THEMSELVES
-• 14 ready-made practices, plus a new Practice of the Day
+• 22 ready-made practices, plus a new Practice of the Day
 • Build your own practice from any drills, in any order
 • Built-in timer with 3-2-1 countdown, halfway beep, pause, and rest breaks between drills
 
