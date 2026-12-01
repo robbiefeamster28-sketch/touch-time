@@ -1,4 +1,5 @@
-// Sideways-scrolling rows of filter chips (topics, levels).
+// Sideways-scrolling rows: filter chips (topics, levels) and card carousels
+// (Drills of the day).
 // - Touch: swipe sideways (native scrolling).
 // - Mouse: click and drag, use the scroll wheel, or tap the ‹ › arrows.
 // - Edges fade when more chips are hidden that way.
@@ -11,7 +12,7 @@ TT.scrollRows = (function () {
   var suppressClick = false;
 
   function rows() {
-    return document.querySelectorAll(".chips");
+    return document.querySelectorAll(".chips, .carousel");
   }
 
   function keyOf(row) {
@@ -27,6 +28,14 @@ TT.scrollRows = (function () {
     if (!wrap || !wrap.classList.contains("chips-wrap")) return;
     wrap.classList.toggle("more-left", left);
     wrap.classList.toggle("more-right", right);
+    // Carousel dots: highlight the card most in view.
+    var dots = wrap.nextElementSibling;
+    if (row.classList.contains("carousel") && dots && dots.classList.contains("dots") && row.firstElementChild) {
+      var w = row.firstElementChild.getBoundingClientRect().width + 12;
+      var i = Math.round(row.scrollLeft / w);
+      if (!right) i = dots.children.length - 1;
+      Array.prototype.forEach.call(dots.children, function (dot, k) { dot.classList.toggle("on", k === i); });
+    }
   }
 
   // Call just before the screen redraws.
@@ -52,16 +61,19 @@ TT.scrollRows = (function () {
 
   // Arrow buttons.
   function step(button, direction) {
-    var row = button.parentNode.querySelector(".chips");
+    var row = button.parentNode.querySelector(".chips, .carousel");
     if (!row) return;
-    row.scrollBy({ left: direction * Math.max(120, row.clientWidth * 0.7), behavior: "smooth" });
+    // A carousel moves one card at a time; a chip row moves most of its width.
+    var card = row.classList.contains("carousel") && row.firstElementChild;
+    var dist = card ? card.getBoundingClientRect().width + 12 : Math.max(120, row.clientWidth * 0.7);
+    row.scrollBy({ left: direction * dist, behavior: "smooth" });
   }
 
   // ---- listeners (set once, work for every row) ----
 
   document.addEventListener("scroll", function (e) {
     var row = e.target;
-    if (row.classList && row.classList.contains("chips")) {
+    if (row.classList && (row.classList.contains("chips") || row.classList.contains("carousel"))) {
       saved[keyOf(row)] = row.scrollLeft;
       update(row);
     }
@@ -70,7 +82,7 @@ TT.scrollRows = (function () {
   // Mouse drag. Touch and pen use the browser's own swipe scrolling.
   document.addEventListener("pointerdown", function (e) {
     if (e.pointerType !== "mouse" || e.button !== 0) return;
-    var row = e.target.closest && e.target.closest(".chips");
+    var row = e.target.closest && e.target.closest(".chips, .carousel");
     if (!row || row.scrollWidth <= row.clientWidth) return;
     drag = { row: row, startX: e.clientX, startLeft: row.scrollLeft, moved: false };
   });
@@ -107,7 +119,7 @@ TT.scrollRows = (function () {
 
   // Mouse wheel scrolls the row sideways.
   document.addEventListener("wheel", function (e) {
-    var row = e.target.closest && e.target.closest(".chips");
+    var row = e.target.closest && e.target.closest(".chips, .carousel");
     if (!row || row.scrollWidth <= row.clientWidth) return;
     if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return; // already sideways (trackpad)
     var max = row.scrollWidth - row.clientWidth;

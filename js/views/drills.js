@@ -46,7 +46,7 @@ TT.views.drills = (function () {
     var d = s.drill(ui.drill);
     return (
       '<div class="detail">' +
-      c.back(ui.practice ? "Back to practice" : "All drills", "close-drill") +
+      c.back(ui.practice ? "Back to practice" : ui.drillFrom === "today" ? "Back" : "All drills", "close-drill") +
       TT.demo.media(d) +
       "<h2>" + esc(d.name) + c.starButton(d) + "</h2><p>" + esc(d.description) + "</p>" +
       (d.videoText ? '<h3 class="need">In the video</h3><p>' + esc(d.videoText) + "</p>" : "") +

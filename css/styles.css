@@ -437,3 +437,32 @@ input[type="file"].field { padding: 10px; }
 .break-count { display: flex; flex-direction: column; align-items: center; line-height: 1; }
 .break-count span { color: var(--mute); font-weight: 700; font-size: 15px; }
 .break-count b { font-size: 88px; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* ---------- Drills of the day carousel ---------- */
+.carousel {
+  display: flex; gap: 12px; overflow-x: auto; padding: 4px 16px 8px;
+  scroll-snap-type: x mandatory; scroll-padding-inline: 16px;
+  scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+}
+.carousel::-webkit-scrollbar { display: none; }
+.carousel.dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.carousel.dragging .dcard { pointer-events: none; }
+.dcard {
+  flex: 0 0 78%; max-width: 300px; scroll-snap-align: start;
+  display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+}
+.dcard-top { display: flex; align-items: center; gap: 8px; }
+.dcard-top .em { font-size: 22px; }
+.dcard-top small { color: var(--mute); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.dcard-name { font: 800 22px/1.05 var(--display); min-height: 2.1em; }
+.dcard-demo .pitch { border-radius: 8px; }
+.dcard-foot { color: var(--primary); font-weight: 700; font-size: 14px; }
+.carousel-wrap.more-left .carousel, .carousel-wrap.more-right .carousel { -webkit-mask-image: none; mask-image: none; }
+.dots { display: flex; justify-content: center; gap: 6px; margin: 2px 0 10px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background 0.2s, width 0.2s; }
+.dots i.on { background: var(--primary); width: 18px; border-radius: 4px; }
+@media (hover: hover) and (pointer: fine) { .carousel { cursor: grab; } }
+/* The sticky top bar paints its background out to the screen edges, so rows
+   that scroll sideways into the side gutters never show beside it. */
+.topbar { box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }

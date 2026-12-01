@@ -28,18 +28,68 @@ TT.views.practices = (function () {
     );
   }
 
-  function list() {
+  // Topic chips for the practice list: only topics that have practices.
+  function topicChips(ui) {
+    var have = {};
+    all().forEach(function (p) { have[p.mine ? "mine" : p.topic] = true; });
+    var opts = [{ id: "all", label: "All" }];
+    if (have.mine) opts.push({ id: "mine", label: "My practices" });
+    TT.TOPICS.forEach(function (t) { if (have[t.id]) opts.push({ id: t.id, label: t.label }); });
+    if (have["all-round"]) opts.push({ id: "all-round", label: "All-round" });
+    if (!opts.some(function (o) { return o.id === ui.practiceTopic; })) ui.practiceTopic = "all";
+    return c.chips(opts, ui.practiceTopic, "practice-topic");
+  }
+
+  function inTopic(p, topic) {
+    if (topic === "all") return true;
+    if (topic === "mine") return !!p.mine;
+    return !p.mine && p.topic === topic;
+  }
+
+  function topicLabel(id) {
+    var t = TT.TOPICS.filter(function (x) { return x.id === id; })[0];
+    return t ? t.label : "";
+  }
+
+  // 7 drills of the day as cards you can swipe through.
+  function drillsOfTheDay() {
+    var list = s.drillsOfTheDay();
+    return (
+      '<h2 class="sec">Drills of the day</h2>' +
+      '<div class="chips-wrap carousel-wrap">' +
+      '<button class="chips-arrow left" data-action="chips-step" data-value="-1" aria-label="Previous drill" tabindex="-1">‹</button>' +
+      '<div class="carousel" data-row="dotd" role="list">' +
+      list.map(function (d, i) {
+        return '<button class="dcard" role="listitem" data-action="open-drill" data-id="' + d.id + '" data-from="today" aria-label="Drill ' + (i + 1) + " of " + list.length + ": " + esc(d.name) + '">' +
+          '<span class="dcard-top"><span class="em">' + d.emoji + "</span><small>" + esc(topicLabel(d.topic)) + " · " + d.level + "</small></span>" +
+          '<span class="dcard-name">' + esc(d.name) + "</span>" +
+          '<span class="dcard-demo">' + TT.demo.pitch(d) + "</span>" +
+          '<span class="dcard-foot">' + (s.sum(0, d.id) ? u.fmt(s.sum(0, d.id)) + " done" : "Not tried yet") + " · Open ›</span>" +
+          "</button>";
+      }).join("") +
+      "</div>" +
+      '<button class="chips-arrow right" data-action="chips-step" data-value="1" aria-label="Next drill" tabindex="-1">›</button>' +
+      "</div>" +
+      '<div class="dots" aria-hidden="true">' + list.map(function (d, i) { return '<i class="' + (i ? "" : "on") + '"></i>'; }).join("") + "</div>" +
+      '<button class="ghost wide" data-action="drills-of-day">Do all ' + list.length + " drills</button>"
+    );
+  }
+
+  function list(ui) {
     var favs = store.state.favs.filter(s.drill), pod = s.practiceOfTheDay();
+    var shown = all().filter(function (p) { return inTopic(p, ui.practiceTopic || "all"); });
     return (
       '<button class="feature" data-action="open-practice" data-id="' + esc(pod.id) + '">' +
       '<span class="eyebrow">Practice of the day</span>' +
       '<span class="feature-name">' + pod.emoji + " " + esc(pod.name) + "</span>" +
       '<span class="feature-desc">' + esc(pod.description) + "</span>" +
       '<span class="feature-go">' + drillsOf(pod).length + " drills · Start ›</span></button>" +
+      drillsOfTheDay() +
+      '<h2 class="sec">Practices</h2>' +
+      topicChips(ui) +
       '<div class="actions-row"><button class="go slim" data-action="new-practice">+ Build your own</button>' +
       (favs.length > 1 ? '<button class="ghost" data-action="practice-from-favs">From my ' + favs.length + " favorites</button>" : "") + "</div>" +
-      '<h2 class="sec">Practices</h2>' +
-      all().map(function (p) { return card(p, p.mine ? "My practice" : ""); }).join("")
+      shown.map(function (p) { return card(p, p.mine ? "My practice" : ""); }).join("")
     );
   }
 

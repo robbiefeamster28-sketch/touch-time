@@ -107,6 +107,31 @@ TT.stats = (function () {
     });
   }
 
+  // 7 drills of the day: one from each drill topic, picked and ordered by the
+  // date, so everyone sees the same set and it changes every day.
+  function drillsOfTheDay() {
+    var d = new Date();
+    var seed = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+    var rand = (function (a) { // small seeded random number generator (mulberry32)
+      return function () {
+        a = (a + 0x6d2b79f5) | 0;
+        var t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    })(seed * 2654435761);
+    var picks = TT.TOPICS.filter(function (t) { return t.id !== "fav"; }).map(function (t) {
+      var list = TT.DRILLS.filter(function (x) { return x.topic === t.id; });
+      return list.length ? list[Math.floor(rand() * list.length)] : null;
+    }).filter(Boolean);
+    for (var i = picks.length - 1; i > 0; i--) { // shuffle
+      var j = Math.floor(rand() * (i + 1)), tmp = picks[i];
+      picks[i] = picks[j];
+      picks[j] = tmp;
+    }
+    return picks.slice(0, 7);
+  }
+
   // Built-in practice of the day, rotating daily.
   function practiceOfTheDay() {
     var d = new Date();
@@ -132,6 +157,7 @@ TT.stats = (function () {
     retestDue: retestDue,
     topicOf: topicOf,
     newBadges: newBadges,
-    practiceOfTheDay: practiceOfTheDay
+    practiceOfTheDay: practiceOfTheDay,
+    drillsOfTheDay: drillsOfTheDay
   };
 })();

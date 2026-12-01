@@ -18,6 +18,8 @@ window.TT = window.TT || {};
     practice: null, // open practice id
     builder: null, // practice being built: { id, name, drills, ... }
     builderTopic: "dribbling",
+    practiceTopic: "all", // Train tab practice filter
+    drillFrom: null, // "today" when a drill was opened from Drills of the day
     account: false, // account / sign-in page open
     authMode: "", // signed out: "" (sign in / create) or "transfer" (from another device)
     accountMode: "" // signed in: "" (account page), "forgot" or "deactivate"
@@ -85,10 +87,16 @@ window.TT = window.TT || {};
     // From a practice's list, remember which drill of the practice it is.
     "open-drill": function (el) {
       ui.drill = el.dataset.id;
+      ui.drillFrom = el.dataset.from || null;
       ui.practiceIndex = el.dataset.index != null && ui.practice ? +el.dataset.index : null;
       top();
     },
-    "close-drill": function () { ui.drill = null; ui.practiceIndex = null; top(); },
+    "close-drill": function () { ui.drill = null; ui.practiceIndex = null; ui.drillFrom = null; top(); },
+    "practice-topic": function (el) { ui.practiceTopic = el.dataset.value; render(); },
+    // Run the 7 drills of the day like a practice, with the breaks.
+    "drills-of-day": function () {
+      TT.sessions.practice({ name: "Drills of the day", drills: s.drillsOfTheDay().map(function (d) { return d.id; }) }, ui.length, 0);
+    },
     // Run the practice from this drill to the end, with the breaks.
     "start-practice-here": function () {
       var p = V.practices.find(ui.practice), from = ui.practiceIndex;
