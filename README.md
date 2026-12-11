@@ -80,3 +80,20 @@ Buttons say what they do with a `data-action` attribute, for example `data-actio
 - **Add a practice:** add a line to `js/data/practices.js` that lists drill ids.
 - **Add a video:** put the file in `videos/` and add `"video": "videos/your-file.mp4"` to the drill.
 - **Change star targets:** edit `stars` on the test in `js/data/tests.js` (five scores, each higher than the last).
+
+## For the next Claude session
+
+- **Links:** website https://robbiefeamster28-sketch.github.io/touch-time/ ·
+  preview https://claude.ai/artifact/GT4uWAWnELuxg26FyfW3rp ·
+  usage stats https://touch-time.goatcounter.com ·
+  theme options https://claude.ai/artifact/9o28KVZu4rfyG7mXZskhAy
+- **What's changed:** `CHANGELOG.md` (plain English, newest first). Add to it with every change.
+  `.claude/settings.json` shows it again automatically after a conversation is summarized.
+- **Tests:** `npm test` (see `tests/README.md`). Run before every push.
+- **Website:** every push to `main` publishes through `.github/workflows/pages.yml`. Also mirror to
+  the `new-style` branch: `git push origin main:new-style`.
+- **Preview:** a page built from `index.html` (head and body, title "Touch Time Preview") with the
+  app's css, js and fonts published beside it as files.
+- **Theme:** Floodlights. Colours are the tokens at the top of `css/styles.css`; icons come from
+  `assets/make-icons.js`, store images from `store/make-screenshots.js`.
+- **App stores:** step-by-step guide in `APP-STORES.md`; store text in `store/listing.md`.

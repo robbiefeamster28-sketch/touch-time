@@ -1,0 +1,15 @@
+const {chromium}=require('playwright');
+let fails=0;const ok=(c,m)=>{if(!c)fails++;console.log((c?'PASS ':'FAIL ')+m)};
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});
+const bad=[];p.on('response',r=>{if(r.status()>=400)bad.push(r.status()+' '+r.url())});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8765/');await p.waitForTimeout(300);
+ok(await p.evaluate(()=>!!document.querySelector('#intro.play')),'intro plays on first visit');
+await p.waitForTimeout(3200);ok(await p.evaluate(()=>!document.getElementById('intro')),'intro removed after it finishes');
+await p.reload();await p.waitForTimeout(200);ok(await p.evaluate(()=>!document.getElementById('intro')),'no intro on reload in same tab');
+await p.goto('http://localhost:8765/#intro');await p.waitForLoadState('load');await p.waitForTimeout(400);
+ok(await p.evaluate(()=>!!document.querySelector('#intro.play')),'#intro replays it');
+ok(await p.evaluate(()=>location.hash===''),'#intro is removed from the address after');
+ok(await p.evaluate(()=>document.querySelectorAll('.intro-scene').length===2),'two halves ready for the split');
+ok(await p.evaluate(()=>[...document.querySelectorAll('script[src],link[rel=stylesheet]')].every(e=>/\?v=[0-9a-f]{8}$/.test(e.src||e.href))),'every script and style link is versioned');
+ok(bad.length===0,'no failed file loads '+bad.join(' '));
+console.log('errors:',errs.length?errs:'none');console.log(fails?fails+' FAILED':'ALL PASSED');await b.close()})();

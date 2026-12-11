@@ -1,0 +1,25 @@
+const {chromium}=require('playwright');
+let fails=0;const ok=(c,m)=>{if(!c)fails++;console.log((c?'PASS ':'FAIL ')+m)};
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(()=>sessionStorage.setItem('touchtime.intro','1'));await p.goto('http://localhost:8765/');await p.waitForTimeout(300);
+const txt=()=>p.locator('#app').innerText();
+async function take(score){await p.evaluate(()=>{TT.TESTS.find(t=>t.id==='t_toe').seconds=1;TT.sessions.test('t_toe')});await p.click('#timer >> text=Start');await p.waitForTimeout(4400);
+  await p.fill('#score',String(score));await p.press('#score','Enter');await p.waitForTimeout(150);const t=await p.locator('#timer').innerText();const n=await p.$eval('#timer .stars',e=>e.getAttribute('aria-label'));await p.click('#timer >> text=Done');return {t,n}}
+let r=await take(69);ok(r.n==='0 of 5 stars'&&r.t.includes('No stars yet. 1★ is 70.'),'69 taps: no stars, says 1★ is 70');
+r=await take(83);ok(r.n==='2 of 5 stars'&&r.t.includes('2 stars!')&&r.t.includes('3★ is 95')&&r.t.includes('Star upgrade!'),'83 taps: 2 stars, next target shown, star upgrade');
+r=await take(95);ok(r.n==='3 of 5 stars'&&r.t.includes('3 stars!'),'95 taps (old silver): 3 stars');
+r=await take(90);ok(r.n==='2 of 5 stars'&&!r.t.includes('Star upgrade')&&!r.t.includes('personal best'),'lower score: no upgrade, no personal best');
+r=await take(110);ok(r.n==='5 of 5 stars'&&r.t.includes('Top score!'),'110 taps (old gold): 5 stars, top score');
+await p.click('.tab:has-text("Tests")');await p.click('.chip:has-text("Dribbling")');
+ok(await p.$eval('[data-id=t_toe] .stars',e=>e.getAttribute('aria-label'))==='5 of 5 stars','test list shows best stars');
+await p.click('[data-id=t_toe]');const d=await txt();
+ok(d.includes('Stars in 1 seconds')||d.includes('Stars in'),'test page has star targets');
+ok(await p.$$eval('.star-targets li',l=>l.map(x=>x.querySelector('.need-n').textContent).join(','))==='70 taps,83 taps,95 taps,103 taps,110 taps','targets listed 70/83/95/103/110');
+ok(await p.$$eval('.star-targets li.got',l=>l.length)===5,'all five highlighted as earned');
+ok(d.includes('1★ is good for a 13-year-old'),'age note uses stars');
+ok(d.includes('(5 stars)'),'best shown with stars');
+ok(await p.$$eval('svg.chart text',t=>t.length)>=2,'history chart labels star lines');
+await p.click('[data-action=close-test]');await p.click('.tab:has-text("Rewards")');const rw=await txt();
+ok(rw.includes('Stars earned')&&rw.includes('5★ tests')&&rw.includes('5 of 5 stars on the 1 test'),'Rewards shows stars earned');
+ok(!/medal|bronze|silver|gold/i.test((await txt()).replace(/gold\b.*mastery/i,'')),'no medal words left on Rewards (topic mastery aside)');
+console.log('errors:',errs.length?errs:'none');console.log(fails?fails+' FAILED':'ALL PASSED');await b.close()})();
