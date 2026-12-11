@@ -64,14 +64,14 @@ function seed() {
   const page = await browser.newPage({ viewport: { width: 1024, height: 500 } });
   await page.goto(URL + "privacy.html"); // same folder, so the bundled fonts load
   await page.setContent(`<html><head><style>
-    @font-face { font-family: BSD; src: url("${URL}fonts/big-shoulders-display.woff2"); font-weight: 100 900; }
-    @font-face { font-family: DMS; src: url("${URL}fonts/dm-sans.woff2"); font-weight: 100 1000; }
+    @font-face { font-family: BSD; src: url("${URL}fonts/oswald.woff2"); font-weight: 100 900; }
+    @font-face { font-family: DMS; src: url("${URL}fonts/inter.woff2"); font-weight: 100 1000; }
     body { margin: 0; width: 1024px; height: 500px; overflow: hidden; display: flex; align-items: center; gap: 56px; padding: 0 72px; box-sizing: border-box;
-      background: repeating-linear-gradient(115deg, #1f4fd8 0 60px, #2a58dc 60px 120px); color: #fff; font-family: DMS; }
+      background: repeating-linear-gradient(115deg, #111522 0 60px, #1a1f2e 60px 120px); color: #fff; font-family: DMS; }
     img { width: 300px; height: 300px; border-radius: 64px; box-shadow: 0 18px 40px rgba(5, 14, 50, .35); }
     h1 { font: 800 112px/0.9 BSD; margin: 0 0 18px; text-transform: uppercase; letter-spacing: .01em; }
     p { font-size: 32px; line-height: 1.3; margin: 0; max-width: 520px; }
-    b { color: #ffb199; }
+    b { color: #ffcc1a; }
   </style></head><body><img src="data:image/png;base64,${require("fs").readFileSync(path.join(__dirname, "..", "assets", "icon-only.png")).toString("base64")}">
     <div><h1>Touch Time</h1><p>Soccer drills, skill tests and <b>daily streaks</b>. Train anywhere, with just a ball.</p></div></body></html>`);
   await page.waitForTimeout(500);

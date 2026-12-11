@@ -2,12 +2,12 @@
   "appId": "io.github.robbiefeamster28.touchtime",
   "appName": "Touch Time",
   "webDir": "www",
-  "backgroundColor": "#1f4fd8",
+  "backgroundColor": "#111522",
   "plugins": {
     "SplashScreen": {
       "launchShowDuration": 300,
       "launchAutoHide": true,
-      "backgroundColor": "#1f4fd8",
+      "backgroundColor": "#111522",
       "showSpinner": false
     },
     "SystemBars": {

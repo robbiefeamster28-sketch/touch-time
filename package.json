@@ -7,7 +7,7 @@
     "build:www": "node scripts/build-www.js",
     "sync": "npm run build:www && npx cap sync",
     "android": "npm run sync && npx cap open android",
-    "assets": "npx capacitor-assets generate --iconBackgroundColor '#1f4fd8' --iconBackgroundColorDark '#0a1228' --splashBackgroundColor '#1f4fd8' --splashBackgroundColorDark '#0a1228'"
+    "assets": "npx capacitor-assets generate --iconBackgroundColor '#111522' --iconBackgroundColorDark '#07090f' --splashBackgroundColor '#111522' --splashBackgroundColorDark '#07090f'"
   },
   "dependencies": {
     "@capacitor/android": "8.6.0",

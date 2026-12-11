@@ -4,7 +4,8 @@
 const { chromium } = require("playwright");
 const path = require("path");
 
-const BLUE = "#1f4fd8", NAVY = "#0a1228", CORAL = "#f2542d", INK = "#0d1a3a";
+// Floodlights colours: night navy, darker night, floodlight yellow, ink for the ball.
+const BLUE = "#111522", NAVY = "#07090f", CORAL = "#ffcc1a", INK = "#111522";
 
 // Soccer ball: white circle, a centre pentagon and five edge patches.
 function ball(cx, cy, r) {
@@ -27,7 +28,7 @@ function ball(cx, cy, r) {
       <g stroke="${INK}" stroke-width="${r * 0.035}" stroke-linecap="round">${seams}</g>
       <polygon points="${pent(cx, cy, r * 0.36, up)}" fill="${INK}"/>
     </g>
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${INK}" stroke-width="${r * 0.04}"/>`;
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#eef0f4" stroke-width="${r * 0.07}"/>`;
 }
 
 // The mark: ball inside a coral "goal ring" three-quarters full.
@@ -50,14 +51,14 @@ const svg = (w, h, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}
 
 const files = {
   // Full icon (iPhone, older Android).
-  "icon-only.png": [1024, 1024, stripes(1024, 1024, BLUE, "rgba(255,255,255,.07)") + mark(512, 512, 760)],
+  "icon-only.png": [1024, 1024, stripes(1024, 1024, BLUE, "rgba(255,255,255,.05)") + mark(512, 512, 760)],
   // Android adaptive icon: the mark sits in the centre safe zone, background separate.
   "icon-foreground.png": [1024, 1024, mark(512, 512, 560)],
-  "icon-background.png": [1024, 1024, stripes(1024, 1024, BLUE, "rgba(255,255,255,.07)")],
+  "icon-background.png": [1024, 1024, stripes(1024, 1024, BLUE, "rgba(255,255,255,.05)")],
   // Launch screens: plain kit stripes, so they flow straight into the
   // "TOUCH TIME" opening animation (js/core/intro.js).
-  "splash.png": [2732, 2732, stripes(2732, 2732, BLUE, "rgba(255,255,255,.06)")],
-  "splash-dark.png": [2732, 2732, stripes(2732, 2732, NAVY, "rgba(123,155,255,.08)")]
+  "splash.png": [2732, 2732, stripes(2732, 2732, BLUE, "rgba(255,255,255,.04)")],
+  "splash-dark.png": [2732, 2732, stripes(2732, 2732, NAVY, "rgba(255,255,255,.035)")]
 };
 
 (async () => {

@@ -1,47 +1,48 @@
-/* Touch Time — "Match day" style.
+/* Touch Time — "Floodlights" style.
    Layout: phone-app shell. Top bar (brand + account) and a fixed bottom tab
-   bar; content in one centred column. Team-kit colours: royal blue for
-   navigation and progress, coral for "go" actions, gold for test stars. */
+   bar; content in one centred column. A night-game look: deep navy-black with
+   floodlight yellow for "go" actions, progress and stars. Best in dark mode. */
 /* Fonts ship with the app (fonts/) so it works offline. */
-@font-face { font-family: "Big Shoulders Display"; src: url("../fonts/big-shoulders-display.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "DM Sans"; src: url("../fonts/dm-sans.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: "Oswald"; src: url("../fonts/oswald.woff2") format("woff2"); font-weight: 200 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
-  --bg: #eef1f7;
+  --bg: #f0f1f4;
   --surface: #ffffff;
-  --surface-2: #e3e8f2;
-  --ink: #0d1a3a;
-  --mute: #56627f;
-  --line: #d3dae7;
-  --primary: #1f4fd8;
+  --surface-2: #e5e7ec;
+  --ink: #111522;
+  --mute: #585e70;
+  --line: #d7dae2;
+  --primary: #1b2238;
   --on-primary: #ffffff;
-  --accent: #f2542d;
-  --on-accent: #ffffff;
-  --gold: #e3a008;
-  --hero: #1f4fd8;
+  --accent: #ffcc1a;
+  --on-accent: #111522;
+  --accent-text: #1b2238; /* the accent colour where it's used as text (yellow is too pale on light grey) */
+  --gold: #d9a400;
+  --hero: #111522;
   --hero-ink: #ffffff;
-  --hero-stripe: rgba(255, 255, 255, 0.07);
+  --hero-stripe: rgba(255, 204, 26, 0.08);
   --danger: #b3261e;
   --turf: #2f7d4a;
-  --shadow: 0 1px 2px rgba(13, 26, 58, 0.06), 0 4px 14px rgba(13, 26, 58, 0.06);
+  --shadow: 0 1px 2px rgba(17, 21, 34, 0.06), 0 4px 14px rgba(17, 21, 34, 0.06);
 
-  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
-  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --radius: 10px;
   --tabbar-h: 64px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0a1228; --surface: #121d3b; --surface-2: #1a2850; --ink: #eef2fb; --mute: #9aa6c4; --line: #26366a;
-    --primary: #7b9bff; --on-primary: #0a1228; --accent: #ff7a5c; --on-accent: #1a0a05; --gold: #ffc83d;
-    --hero: #18296a; --hero-ink: #ffffff; --hero-stripe: rgba(123, 155, 255, 0.10); --danger: #ffb4ab;
+    --bg: #07090f; --surface: #10141f; --surface-2: #171c2b; --ink: #f4f5f8; --mute: #9aa1b5; --line: #242a3d;
+    --primary: #ffd84d; --on-primary: #07090f; --accent: #ffd84d; --on-accent: #07090f; --accent-text: #ffd84d; --gold: #ffd84d;
+    --hero: #141a2b; --hero-ink: #ffffff; --hero-stripe: rgba(255, 216, 77, 0.07); --danger: #ffb4ab;
     --shadow: none; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0a1228; --surface: #121d3b; --surface-2: #1a2850; --ink: #eef2fb; --mute: #9aa6c4; --line: #26366a;
-  --primary: #7b9bff; --on-primary: #0a1228; --accent: #ff7a5c; --on-accent: #1a0a05; --gold: #ffc83d;
-  --hero: #18296a; --hero-ink: #ffffff; --hero-stripe: rgba(123, 155, 255, 0.10); --danger: #ffb4ab;
+  --bg: #07090f; --surface: #10141f; --surface-2: #171c2b; --ink: #f4f5f8; --mute: #9aa1b5; --line: #242a3d;
+  --primary: #ffd84d; --on-primary: #07090f; --accent: #ffd84d; --on-accent: #07090f; --accent-text: #ffd84d; --gold: #ffd84d;
+  --hero: #141a2b; --hero-ink: #ffffff; --hero-stripe: rgba(255, 216, 77, 0.07); --danger: #ffb4ab;
   --shadow: none; color-scheme: dark;
 }
 
@@ -151,7 +152,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   padding: 16px; margin-bottom: 10px; border-radius: 14px;
   border: 2px solid var(--ink); background: var(--surface); box-shadow: var(--shadow);
 }
-.feature .eyebrow { color: var(--accent); }
+.feature .eyebrow { color: var(--accent-text); }
 .feature-name { font: 800 28px/1.05 var(--display); }
 .feature-desc { color: var(--mute); }
 .feature-go { margin-top: 6px; font-weight: 700; color: var(--primary); }
@@ -293,7 +294,7 @@ video.pitch { background: #000; max-height: 60vh; }
 .ring.small { width: 190px; height: 190px; }
 .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .ring .n { position: absolute; inset: 0; display: grid; place-items: center; font: 800 96px var(--display); font-variant-numeric: tabular-nums; }
-.countdown { font-size: 128px; color: var(--accent); }
+.countdown { font-size: 128px; color: var(--accent-text); }
 .score-form { display: flex; flex-direction: column; align-items: stretch; gap: 14px; width: 100%; max-width: 320px; }
 .score-label { text-align: center; font-weight: 700; font-size: 18px; }
 .score-input {
@@ -357,7 +358,7 @@ video.pitch { background: #000; max-height: 60vh; }
 .intro-ring, .intro-roll { position: absolute; inset: 0; width: 100%; height: 100%; }
 .intro-ring circle { fill: none; stroke-width: 8; }
 .intro-ring .track { stroke: rgba(255, 255, 255, 0.22); }
-.intro-ring .sweep { stroke: #f2542d; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.intro-ring .sweep { stroke: #ffcc1a; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .intro.play .intro-ring .sweep { animation: intro-ring 0.55s cubic-bezier(0.3, 0, 0.2, 1) 0.85s forwards; }
 .intro-roll { transform: translateX(-80vw); }
 .intro-ball { width: 100%; height: 100%; display: block; transform: rotate(-720deg); filter: drop-shadow(0 6px 10px rgba(5, 14, 50, 0.35)); }
@@ -436,7 +437,7 @@ input[type="file"].field { padding: 10px; }
 /* Break between practice drills. */
 .break-count { display: flex; flex-direction: column; align-items: center; line-height: 1; }
 .break-count span { color: var(--mute); font-weight: 700; font-size: 15px; }
-.break-count b { font-size: 88px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.break-count b { font-size: 88px; color: var(--accent-text); font-variant-numeric: tabular-nums; }
 
 /* ---------- Drills of the day carousel ---------- */
 .carousel {
